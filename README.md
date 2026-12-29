@@ -26,6 +26,7 @@ Feedback is welcome, especially on education software, mathematical accuracy, ac
 
 - [AdaptEd issues](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/issues)
 - [GitHub repositories](https://github.com/tanmaytejasakinala-bit?tab=repositories)
-- [Current AdaptEd reliability and contributor improvements](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/pull/1)
+- [AdaptEd development and pull requests](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/pulls?q=is%3Apr)
+- [AdaptEd automated tests and build history](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/actions)
 
 I aim to build software that is useful, understandable, and easy for others to improve.
