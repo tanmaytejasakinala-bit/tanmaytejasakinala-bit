@@ -8,7 +8,15 @@ I build practical web applications and educational technology, with a focus on a
 | --- | --- | --- |
 | **AdaptEd** | Browser-based adaptive maths tutor with guided lessons, voice playback, mastery tracking, and a teacher dashboard. | [Source](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor) · [Demo](https://tanmaytejasakinala-bit.github.io/adapted-ai-tutor/) |
 | **HireLens** | Browser-based recruiting prototype that helps reviewers organize and compare resume evidence, with human review. | [Source](https://github.com/tanmaytejasakinala-bit/HireLens) |
-| **Study Sprint** | A web application project focused on student productivity. | [Source](https://github.com/tanmaytejasakinala-bit/study-sprint) |
+| **StudySprint** | Browser-local study planner with session logging, a rolling weekly progress dashboard, subject reminders, and searchable history. | [Source](https://github.com/tanmaytejasakinala-bit/study-sprint) |
+
+## Verified project builds
+
+| Project | Automated checks |
+| --- | --- |
+| AdaptEd | [![AdaptEd CI](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/actions) |
+| HireLens | [![HireLens checks](https://github.com/tanmaytejasakinala-bit/HireLens/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmaytejasakinala-bit/HireLens/actions) |
+| StudySprint | [![StudySprint CI](https://github.com/tanmaytejasakinala-bit/study-sprint/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmaytejasakinala-bit/study-sprint/actions) |
 
 ## What I'm working on
 
@@ -24,6 +32,7 @@ I build practical web applications and educational technology, with a focus on a
 
 Feedback is welcome, especially on education software, mathematical accuracy, accessibility, and reproducible bug reports.
 
+- [Help review AdaptEd and provide independent feedback](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/issues/4)
 - [AdaptEd issues](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/issues)
 - [GitHub repositories](https://github.com/tanmaytejasakinala-bit?tab=repositories)
 - [AdaptEd development and pull requests](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/pulls?q=is%3Apr)
