@@ -14,6 +14,7 @@ const HELP=[
   "  maintainer-toolkit triage --repo owner/name [--pages 2]",
   "                          [--stale-days 30] [--format text|markdown|json]",
   "",
+  "Audit check IDs: "+CHECK_IDS.join(", "),
   "Local audit and snapshot modes do not contact the internet.",
   "Live triage uses bounded GitHub API GET requests; GITHUB_TOKEN is optional.",
   "Exit status: 0 report generated; 1 required audit check missing; 2 invalid input or request failure.",

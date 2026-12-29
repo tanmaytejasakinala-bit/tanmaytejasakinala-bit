@@ -27,6 +27,10 @@ Live triage defaults to two pages each of issues and PRs, capped at five pages b
 ### Offline snapshots
 Provide a JSON object with repository, asOf (ISO date/time), issues and pullRequests arrays. Items have a unique positive number, title, state, updated_at, and optional labels, assignees and (for PRs) draft. Omitted metadata is treated as unknown rather than empty. See examples/snapshot.json for a reproducible example.
 
+## Observed maintainer use
+
+See the [AdaptEd case study](docs/adapted-case-study.md) for a real maintainer-side triage example and documented action. This is not independent adoption.
+
 ## Development and feedback
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [maintenance guide](docs/maintenance.md). The package is currently a release candidate and is not published to npm. Feedback from actual maintainers is welcome, especially false positives and workflow gaps.
 

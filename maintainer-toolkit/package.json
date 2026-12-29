@@ -21,6 +21,8 @@
     "LICENSE",
     "CHANGELOG.md",
     "examples",
-    "docs"
+    "docs",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
   ]
 }

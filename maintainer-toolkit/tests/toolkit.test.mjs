@@ -168,3 +168,11 @@ test("CLI snapshot mode is deterministic and rejects conflicting inputs",async()
     assert.equal(run("triage","--snapshot",file,"--pages","2").status,2);
   });
 });
+
+
+test("CLI help lists actual audit check IDs",()=>{
+  const cli=fileURLToPath(new URL("../bin/maintainer-toolkit.mjs",import.meta.url));
+  const run=spawnSync(process.execPath,[cli,"--help"],{encoding:"utf8"});
+  assert.equal(run.status,0);
+  assert.ok(run.stdout.includes("Audit check IDs: "+CHECK_IDS.join(", ")));
+});
