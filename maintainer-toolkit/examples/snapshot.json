@@ -1,0 +1,46 @@
+{
+  "repository": "example/fictional-project",
+  "asOf": "2026-12-29T00:00:00Z",
+  "issues": [
+    {
+      "number": 1,
+      "title": "Document configuration",
+      "state": "open",
+      "updated_at": "2026-12-27T00:00:00Z",
+      "labels": [],
+      "assignees": []
+    },
+    {
+      "number": 2,
+      "title": "Investigate timeout",
+      "state": "open",
+      "updated_at": "2026-10-01T00:00:00Z",
+      "labels": [
+        {
+          "name": "bug"
+        }
+      ],
+      "assignees": []
+    }
+  ],
+  "pullRequests": [
+    {
+      "number": 3,
+      "title": "Add regression test",
+      "state": "open",
+      "updated_at": "2026-12-23T00:00:00Z",
+      "draft": true,
+      "labels": [],
+      "assignees": []
+    },
+    {
+      "number": 4,
+      "title": "Fix incorrect README example",
+      "state": "open",
+      "updated_at": "2026-12-20T00:00:00Z",
+      "draft": false,
+      "labels": [],
+      "assignees": []
+    }
+  ]
+}

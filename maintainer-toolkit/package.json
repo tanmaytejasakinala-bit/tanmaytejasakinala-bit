@@ -1,0 +1,26 @@
+{
+  "name": "@tanmaytejasakinala-bit/maintainer-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only repository health and issue/PR triage CLI",
+  "bin": {
+    "maintainer-toolkit": "./bin/maintainer-toolkit.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "examples",
+    "docs"
+  ]
+}

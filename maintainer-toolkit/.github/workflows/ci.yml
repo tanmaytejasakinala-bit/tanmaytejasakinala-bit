@@ -1,0 +1,33 @@
+name: Toolkit verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node bin/maintainer-toolkit.mjs audit . --require readme,license,contributing,security,ci,tests --format json
+      - run: node bin/maintainer-toolkit.mjs triage --snapshot examples/snapshot.json --format markdown
+      - name: Verify distribution
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-candidate"
+          npm pack --pack-destination "$RUNNER_TEMP/release-candidate"
+          tar -tzf "$RUNNER_TEMP"/release-candidate/*.tgz | grep -Fxq package/bin/maintainer-toolkit.mjs
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf "$RUNNER_TEMP"/release-candidate/*.tgz -C "$RUNNER_TEMP/unpacked"
+          node "$RUNNER_TEMP/unpacked/package/bin/maintainer-toolkit.mjs" --help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maintainer-toolkit-node-${{ matrix.node }}
+          path: ${{ runner.temp }}/release-candidate/*.tgz
+          retention-days: 14
