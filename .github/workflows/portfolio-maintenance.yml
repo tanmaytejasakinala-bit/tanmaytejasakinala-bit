@@ -1,0 +1,119 @@
+name: Portfolio maintenance dashboard
+on:
+  schedule:
+    - cron: "7 3 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/portfolio-maintenance.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/portfolio-maintenance.yml"
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+concurrency:
+  group: portfolio-maintenance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dashboard:
+    if: github.repository == 'tanmaytejasakinala-bit/tanmaytejasakinala-bit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Checkout tools/toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: tanmaytejasakinala-bit/-maintainer-toolkit
+          ref: 0e0642cdf36b4e0a90521c8369c05121a4fa437f
+          path: tools/toolkit
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout repos/maintainer-toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: tanmaytejasakinala-bit/-maintainer-toolkit
+          ref: main
+          path: repos/maintainer-toolkit
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout repos/adapted-ai-tutor
+        uses: actions/checkout@v4
+        with:
+          repository: tanmaytejasakinala-bit/adapted-ai-tutor
+          ref: main
+          path: repos/adapted-ai-tutor
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout repos/HireLens
+        uses: actions/checkout@v4
+        with:
+          repository: tanmaytejasakinala-bit/HireLens
+          ref: main
+          path: repos/HireLens
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout repos/study-sprint
+        uses: actions/checkout@v4
+        with:
+          repository: tanmaytejasakinala-bit/study-sprint
+          ref: main
+          path: repos/study-sprint
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Collect read-only public repository evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO_OWNER: tanmaytejasakinala-bit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/portfolio-inputs" "$RUNNER_TEMP/portfolio-dashboard"
+          inputs="$RUNNER_TEMP/portfolio-inputs"
+          out="$RUNNER_TEMP/portfolio-dashboard"
+          cli="$GITHUB_WORKSPACE/tools/toolkit/bin/maintainer-toolkit.mjs"
+          test "$(node "$cli" --version)" = "0.4.0"
+          {
+            echo "# Public portfolio snapshot"
+            echo
+            echo "Generated at $(date -u +%FT%TZ); toolkit v0.4.0 pinned to $(git -C tools/toolkit rev-parse HEAD)."
+            echo
+            echo "All repositories are owned by the same account; this is not independent adoption evidence."
+            echo
+            echo "| Repository | Observed source commit |"
+            echo "| --- | --- |"
+          } > "$out/PROVENANCE.md"
+          reports=()
+          for name in maintainer-toolkit adapted-ai-tutor HireLens study-sprint; do
+            remote="$name"
+            if [ "$name" = maintainer-toolkit ]; then remote="-maintainer-toolkit"; fi
+            full="$GH_REPO_OWNER/$remote"
+            observed=$(date -u +%FT%TZ)
+            gh api "repos/$full/issues?state=open&per_page=100" > "$inputs/$name-issues.json"
+            gh api "repos/$full/pulls?state=open&per_page=100" > "$inputs/$name-pulls.json"
+            jq -n --arg repository "$full" --arg asOf "$observed" \
+              --slurpfile i "$inputs/$name-issues.json" --slurpfile p "$inputs/$name-pulls.json" \
+              '{repository:$repository,asOf:$asOf,truncated:(($i[0]|length)>=100 or ($p[0]|length)>=100),issues:[$i[0][]|select(has("pull_request")|not)],pullRequests:$p[0]}' \
+              > "$inputs/$name-snapshot.json"
+            node "$cli" report "repos/$name" --snapshot "$inputs/$name-snapshot.json" --format json > "$inputs/$name-report.json"
+            reports+=(--report "$inputs/$name-report.json")
+            printf '| %s | `%s` |\n' "$full" "$(git -C "repos/$name" rev-parse HEAD)" >> "$out/PROVENANCE.md"
+          done
+          node "$cli" dashboard "${reports[@]}" > "$out/maintenance-dashboard.html"
+          node "$cli" dashboard "${reports[@]}" --format json > "$out/maintenance-dashboard.json"
+          node "$cli" dashboard "${reports[@]}" --format markdown > "$out/maintenance-dashboard.md"
+          node -e 'const fs=require("node:fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(d.kind!=="maintenance-dashboard"||d.summary.repositories!==4||d.summary.triageSnapshots!==4)process.exit(1)' "$out/maintenance-dashboard.json"
+          cat "$out/PROVENANCE.md" "$out/maintenance-dashboard.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish dashboard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-maintenance-dashboard
+          path: ${{ runner.temp }}/portfolio-dashboard/
+          if-no-files-found: error
+          retention-days: 30

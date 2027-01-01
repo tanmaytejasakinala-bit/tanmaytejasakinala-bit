@@ -20,6 +20,10 @@ I build practical web applications and educational technology, with a focus on a
 | HireLens | [![HireLens checks](https://github.com/tanmaytejasakinala-bit/HireLens/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmaytejasakinala-bit/HireLens/actions) |
 | StudySprint | [![StudySprint CI](https://github.com/tanmaytejasakinala-bit/study-sprint/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmaytejasakinala-bit/study-sprint/actions) |
 
+## Portfolio maintenance dashboard
+
+A [weekly read-only workflow](https://github.com/tanmaytejasakinala-bit/tanmaytejasakinala-bit/actions/workflows/portfolio-maintenance.yml) uses Maintainer Toolkit v0.4.0 on the four featured public repositories. Each successful run attaches an offline dashboard, machine-readable summary, and source commit provenance. It compares observed maintenance files, root npm dependencies where present, and public issue/PR snapshots; it does not score quality or eligibility. These are projects under the same account, not evidence of independent usage.
+
 ## What I'm working on
 
 - Maintaining the GitHub Maintainer Toolkit through verified releases, useful bug reports, and genuine developer feedback.
