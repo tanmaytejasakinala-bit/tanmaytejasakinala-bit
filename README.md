@@ -6,7 +6,7 @@ I build practical web applications and educational technology, with a focus on a
 
 | Project | What it does | Explore |
 | --- | --- | --- |
-| **Maintainer Toolkit** | MIT-licensed repository audit and issue/PR triage CLI with reusable GitHub Actions integration; tested on Node.js 22 and 24. | [Source](https://github.com/tanmaytejasakinala-bit/-maintainer-toolkit) · [v0.2.0](https://github.com/tanmaytejasakinala-bit/-maintainer-toolkit/releases/tag/v0.2.0) |
+| **Maintainer Toolkit** | MIT-licensed repository audit, issue/PR triage, npm dependency inventory and reusable GitHub Actions reports; tested on Node.js 22 and 24. | [Source](https://github.com/tanmaytejasakinala-bit/-maintainer-toolkit) · [v0.3.0](https://github.com/tanmaytejasakinala-bit/-maintainer-toolkit/releases/tag/v0.3.0) |
 | **AdaptEd** | Browser-based adaptive maths tutor with guided lessons, voice playback, mastery tracking, and a teacher dashboard. | [Source](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor) · [Demo](https://tanmaytejasakinala-bit.github.io/adapted-ai-tutor/) |
 | **HireLens** | Browser-based recruiting prototype that helps reviewers organize and compare resume evidence, with human review. | [Source](https://github.com/tanmaytejasakinala-bit/HireLens) |
 | **StudySprint** | Browser-local study planner with session logging, a rolling weekly progress dashboard, subject reminders, and searchable history. | [Source](https://github.com/tanmaytejasakinala-bit/study-sprint) |
